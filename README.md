@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/banner.png" alt="feather-melpa: MELPA clone and generate JSON for feather.el" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="feather-melpa: MELPA fork that builds daily JSON recipe files for feather.el" width="880"></p>
 
-<p align="center"><strong>MELPA clone and generate JSON for feather.el</strong></p>
+<p align="center"><strong>MELPA fork that builds daily JSON recipe files for feather.el</strong></p>
 
 <p align="center"><a href="https://github.com/conao3/feather-melpa/releases"><img src="https://img.shields.io/github/v/tag/conao3/feather-melpa" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/feather-melpa" alt="License"></a> <a href="https://github.com/conao3/feather-melpa/stargazers"><img src="https://img.shields.io/github/stars/conao3/feather-melpa?style=flat" alt="GitHub stars"></a></p>
 
