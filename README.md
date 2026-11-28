@@ -1,9 +1,14 @@
-# feather-melpa
+<p align="center"><img src="docs/assets/banner.png" alt="feather-melpa: MELPA clone and generate JSON for feather.el" width="880"></p>
+
+<p align="center"><strong>MELPA clone and generate JSON for feather.el</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/feather-melpa/releases"><img src="https://img.shields.io/github/v/tag/conao3/feather-melpa" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/feather-melpa" alt="License"></a> <a href="https://github.com/conao3/feather-melpa/stargazers"><img src="https://img.shields.io/github/stars/conao3/feather-melpa?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#overview">Overview</a> | <a href="#recipe-format">Recipe Format</a> | <a href="#build-commands">Build Commands</a> | <a href="#api">API</a> | <a href="#license">License</a></p>
+
+<h1>feather-melpa</h1>
 
 A [MELPA](https://github.com/melpa/melpa) fork that generates daily JSON recipe files for [feather.el](https://github.com/conao3/feather.el).
-
-[![Build Status](https://img.shields.io/travis/conao3/feather-melpa/master.svg?style=flat-square)](https://travis-ci.org/conao3/feather-melpa)
-[![License](https://img.shields.io/github/license/conao3/feather-melpa.svg?style=flat-square)](https://github.com/conao3/feather-melpa/blob/master/LICENSE)
 
 ## Overview
 
