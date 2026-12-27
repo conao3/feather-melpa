@@ -4,84 +4,41 @@
 
 <p align="center"><a href="https://github.com/conao3/feather-melpa/releases"><img src="https://img.shields.io/github/v/tag/conao3/feather-melpa" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/feather-melpa" alt="License"></a> <a href="https://github.com/conao3/feather-melpa/stargazers"><img src="https://img.shields.io/github/stars/conao3/feather-melpa?style=flat" alt="GitHub stars"></a></p>
 
-<p align="center"><a href="#overview">Overview</a> | <a href="#recipe-format">Recipe Format</a> | <a href="#build-commands">Build Commands</a> | <a href="#api">API</a> | <a href="#license">License</a></p>
+<p align="center"><a href="#quick-start">Quick Start</a> | <a href="#build-commands">Build Commands</a> | <a href="#repository-layout">Repository Layout</a> | <a href="#license">License</a></p>
 
-<h1>feather-melpa</h1>
+Package clients such as `feather.el` need machine-readable JSON recipe indexes alongside standard MELPA archives so they can resolve package metadata without evaluating raw Elisp recipes. `feather-melpa` tracks upstream MELPA (incorporating upstream PR #5888) and generates daily `recipes.json` and `archive.json` files under `html/` and `html-stable/`.
 
-A [MELPA](https://github.com/melpa/melpa) fork that generates daily JSON recipe files for [feather.el](https://github.com/conao3/feather.el).
+## Quick Start
 
-## Overview
+This repository is a MELPA build tree and JSON feed generator used by `feather.el` and archive builders. Clone the repository and build the JSON files directly:
 
-This repository tracks the upstream MELPA repository and automatically generates JSON recipe files via Travis CI cron jobs every day. The generated files are available in the `html/` and `html-stable/` directories as `recipes.json`.
-
-## Background
-
-This fork incorporates changes from [PR #5888](https://github.com/melpa/melpa/pull/5888) to support the feather.el package manager.
-
-## About MELPA
-
-MELPA is a growing collection of `package.el`-compatible Emacs Lisp packages built automatically from upstream source code using simple recipes. For more information about MELPA itself, visit [melpa.org](https://melpa.org/).
-
-## Recipe Format
-
-Packages are specified by files in the `recipes` directory using the following format:
-
-```elisp
-(<package-name>
- :fetcher [git|github|gitlab|hg|bitbucket]
- [:url "<repo url>"]
- [:repo "user/repo-name"]
- [:commit "commit"]
- [:branch "branch"]
- [:version-regexp "<regexp>"]
- [:files ("<file1>" ...)])
+```sh
+git clone https://github.com/conao3/feather-melpa.git
+cd feather-melpa
+make json
 ```
 
-### Key Properties
-
-- **`:fetcher`** - Repository type: `git`, `github`, `gitlab`, `hg`, or `bitbucket`
-- **`:url`** - Repository URL (required for `git` and `hg` fetchers)
-- **`:repo`** - GitHub/GitLab/Bitbucket repository in `user/repo-name` format
-- **`:commit`** - Specific commit SHA or ref to checkout
-- **`:branch`** - Branch name to use
-- **`:version-regexp`** - Regex for extracting version from tags
-- **`:files`** - List of files to include in the package
-
-### Example
-
-```elisp
-(smex :repo "nonsequitur/smex" :fetcher github)
-```
+Prebuilt recipe indexes live at `html/recipes.json` (rolling) and `html-stable/recipes.json` (stable).
 
 ## Build Commands
 
-The `Makefile` provides the following targets:
+| Command | Output |
+| --- | --- |
+| `make all` | Builds `packages`, `packages/archive-contents`, `json`, and `index`. |
+| `make json` | Builds both `html/archive.json` and `html/recipes.json`. |
+| `make html/archive.json` | Generates the rolling package archive JSON metadata. |
+| `make html/recipes.json` | Generates the rolling recipe index JSON. |
+| `make html-stable/recipes.json` | Generates the stable recipe index JSON. |
 
-| Command | Description |
-|---------|-------------|
-| `make all` | Build all packages and compile index.html |
-| `make recipes/<NAME>` | Build a specific recipe |
-| `make json` | Build all JSON files |
-| `make archive.json` | Generate archive.json with all compiled packages |
-| `make recipes.json` | Generate recipes.json with all available packages |
-| `make clean` | Clean all generated files |
-| `make html` | Build index.html |
+## Repository Layout
 
-## API
-
-The core functionality is in `package-build/package-build.el`, maintained in a [separate repository](https://github.com/melpa/package-build).
-
-### Functions
-
-- `(package-build-all)` - Build packages for all recipes
-- `(package-build-archive NAME)` - Build a single package archive
-
-### Variables
-
-- `package-build-working-dir` - Staging directory for repositories
-- `package-build-archive-dir` - Output directory for built packages
-- `package-build-recipes-dir` - Directory containing recipe files
+- `recipes/`: 4,320 MELPA package recipe files.
+- `package-build/`: Vendored `package-build` subtree used to compile packages and emit metadata.
+- `html/` and `html-stable/`: Generated site assets plus `recipes.json` and `archive.json`.
+- `docker/`: Container definitions for `builder`, `logprocessor`, `nginx`, `rsyncd`, and `syncer`.
+- `scripts/`: Maintenance utilities (`expired`, `missing`).
+- `.travis.yml`: Travis CI configuration for recipe validation.
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+Licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
