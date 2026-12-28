@@ -37,7 +37,6 @@ Prebuilt recipe indexes live at `html/recipes.json` (rolling) and `html-stable/r
 - `html/` and `html-stable/`: Generated site assets plus `recipes.json` and `archive.json`.
 - `docker/`: Container definitions for `builder`, `logprocessor`, `nginx`, `rsyncd`, and `syncer`.
 - `scripts/`: Maintenance utilities (`expired`, `missing`).
-- `.travis.yml`: Travis CI configuration for recipe validation.
 
 ## License
 
